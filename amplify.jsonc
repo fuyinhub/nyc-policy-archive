@@ -1,0 +1,26 @@
+// 纽约华人商家政策速递存档站 —— AWS Amplify Gen 3 配置
+//
+// 注意：`aws amplifygen3 create` / `local init` / `local backend add` 这几个命令
+// 会重写本文件并去掉注释。改动配置前先备份；以 CLI 在有凭证的电脑上生成的版本为准。
+{
+  // 应用名（Amplify 控制台里显示的名字）
+  "name": "nyc-policy-archive",
+
+  // 环境：preview 先验证，production 对外。每个环境有自己独立的后端数据库。
+  "env": { "production": {}, "preview": {} },
+
+  // 静态站：不需要安装依赖、不需要构建步骤，直接部署仓库根目录。
+  // 注意：output_directory 填 "."（仓库根目录）；填 "/" 会被 Amplify 拒绝部署。
+  // 另：install / build 不能留空——留空会沿用应用上存的默认值（npm ci / npm run build），
+  // 纯静态站没有 package.json 会直接失败；所以显式写成无操作命令。
+  "deploy": {
+    "install": "echo no dependencies to install",
+    "build": "echo static site, nothing to build",
+    "output_directory": "."
+  }
+
+  // 注意：本应用没有后端（2026-12-08 架构调整）。
+  // 留言和投票用的 2 号后端属于 link-vault 应用，表和配置都在
+  // link-vault 仓库里；本仓库的 config.js 填那个后端的地址和 key。
+  // migrations/ 里的文件是参考副本，不随本应用部署。
+}
