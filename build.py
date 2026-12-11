@@ -149,7 +149,7 @@ page = f"""<!doctype html>
       <p>本内容仅供参考，不构成法律或税务建议，请以官方原文为准。</p>
       <p>联系方式：Runtly 微信，扫码添加</p>
       <p>Runtly AI 智能前台 — 24 小时中文 AI 帮你接电话、约时间、收定金：<a href=\"https://runtlyaiflow.com\">runtlyaiflow.com</a></p>
-      <img class=\"wechat-qr\" src=\"wechat-qr.png\" alt=\"Runtly 微信二维码\">
+      <img class=\"wechat-qr\" src=\"https://policy.runtlyaiflow.com/IMG_6888.JPG\" alt=\"Runtly 微信二维码\">
     </footer>
   </main>
   <script>
